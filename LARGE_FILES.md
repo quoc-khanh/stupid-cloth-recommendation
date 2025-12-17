@@ -30,9 +30,15 @@ The following large files are excluded from the Git repository to keep it lightw
 3. Update README.md with download links
 
 ```bash
-# Example download commands in README:
-wget https://github.com/quoc-khanh/stupid-cloth-recommendation/releases/download/v1.0/model_weights.pt -P artifacts/
-wget https://github.com/quoc-khanh/stupid-cloth-recommendation/releases/download/v1.0/embedding_db.pt -P artifacts/
+# Download commands (verified working):
+wget https://github.com/quoc-khanh/stupid-cloth-recommendation/releases/download/v1/model_weights.pt -P artifacts/
+wget https://github.com/quoc-khanh/stupid-cloth-recommendation/releases/download/v1/embedding_db.pt -P artifacts/
+wget https://github.com/quoc-khanh/stupid-cloth-recommendation/releases/download/v1/images.csv -P data_clothing/
+wget https://github.com/quoc-khanh/stupid-cloth-recommendation/releases/download/v1/images_compressed.zip -P data_clothing/
+wget https://github.com/quoc-khanh/stupid-cloth-recommendation/releases/download/v1/images_descriptions.csv -P data_clothing/
+
+# Extract images
+unzip data_clothing/images_compressed.zip -d data_clothing/
 ```
 
 ### Option 2: Google Drive
@@ -93,17 +99,30 @@ git push
 
 ## Recommended Approach for This Project
 
-**Use GitHub Releases** for the model artifacts since they're ~700MB total:
+**GitHub Releases v1 is now active** with all model artifacts (~708MB total):
 
-1. **Create Release v1.0:**
-   - `model_weights.pt` (521MB)
-   - `embedding_db.pt` (20MB)
-   - `images.csv` (1.2MB)
-   - `images_compressed.zip` (166MB) - Zip the images folder
+✅ **Release v1 includes:**
+   - `model_weights.pt` (521MB) - Trained ResNet50+BERT model
+   - `embedding_db.pt` (20MB) - Pre-computed embeddings
+   - `images.csv` (1.2MB) - Product metadata
+   - `images_compressed.zip` (166MB) - 5,762 product images
+   - `images_descriptions.csv` - Original annotations
 
-2. **Update README.md** with download instructions
+**Download URL:** https://github.com/quoc-khanh/stupid-cloth-recommendation/releases/tag/v1
 
-3. **Users run:** `bash scripts/download_artifacts.sh` (after updating the script with URLs)
+**Quick setup:**
+```bash
+# Download all files
+wget https://github.com/quoc-khanh/stupid-cloth-recommendation/releases/download/v1/model_weights.pt -P artifacts/
+wget https://github.com/quoc-khanh/stupid-cloth-recommendation/releases/download/v1/embedding_db.pt -P artifacts/
+wget https://github.com/quoc-khanh/stupid-cloth-recommendation/releases/download/v1/images.csv -P data_clothing/
+wget https://github.com/quoc-khanh/stupid-cloth-recommendation/releases/download/v1/images_compressed.zip -P data_clothing/
+wget https://github.com/quoc-khanh/stupid-cloth-recommendation/releases/download/v1/images_descriptions.csv -P data_clothing/
+unzip data_clothing/images_compressed.zip -d data_clothing/
+
+# Or use the automated script
+bash scripts/download_artifacts.sh
+```
 
 ---
 
@@ -111,7 +130,8 @@ git push
 
 ✅ Files are excluded from Git via `.gitignore`
 ✅ Download script created: `scripts/download_artifacts.sh`
-⏳ **TODO:** Upload files to hosting platform and update download script
+✅ **Files uploaded to GitHub Release v1**
+✅ Download URLs are active and working
 
 ---
 
@@ -126,16 +146,13 @@ tar -czf artifacts.tar.gz artifacts/
 tar -czf images_compressed.tar.gz data_clothing/images_compressed/
 ```
 
-2. **Upload to GitHub Releases:**
-   - Go to: https://github.com/quoc-khanh/stupid-cloth-recommendation/releases/new
-   - Tag: v1.0
-   - Title: "Model Artifacts and Dataset"
-   - Description: "Pre-trained model weights and clothing dataset"
-   - Attach: artifacts.tar.gz, images_compressed.tar.gz, data_clothing/images.csv
+2. **✅ Uploaded to GitHub Releases v1:**
+   - URL: https://github.com/quoc-khanh/stupid-cloth-recommendation/releases/tag/v1
+   - Tag: v1
+   - Files: model_weights.pt, embedding_db.pt, images.csv, images_compressed.zip, images_descriptions.csv
+   - Total: ~708MB
 
-3. **Update download script** with release URLs
-
-4. **Test the workflow:**
+3. **Test the workflow:**
 ```bash
 rm -rf artifacts/ data_clothing/images_compressed/
 bash scripts/download_artifacts.sh

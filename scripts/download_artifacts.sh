@@ -57,42 +57,57 @@ download_file() {
     echo ""
 }
 
-# TODO: Replace these URLs with your actual file hosting URLs
-# Options: GitHub Releases, Google Drive, Dropbox, AWS S3, etc.
-
 echo "=========================================="
 echo "Step 1: Download Model Artifacts"
 echo "=========================================="
 echo ""
 
-# Example for GitHub Releases (uncomment and update URL):
-# download_file \
-#     "https://github.com/quoc-khanh/stupid-cloth-recommendation/releases/download/v1.0/model_weights.pt" \
-#     "artifacts/model_weights.pt" \
-#     "Model Weights (521MB)"
+BASE_URL="https://github.com/quoc-khanh/stupid-cloth-recommendation/releases/download/v1"
 
-# Example for Google Drive (requires gdown):
-# pip install gdown
-# gdown "https://drive.google.com/uc?id=YOUR_FILE_ID" -O artifacts/model_weights.pt
+download_file \
+    "${BASE_URL}/model_weights.pt" \
+    "artifacts/model_weights.pt" \
+    "Model Weights (521MB)"
 
-echo -e "${YELLOW}⚠ Manual Download Required${NC}"
+download_file \
+    "${BASE_URL}/embedding_db.pt" \
+    "artifacts/embedding_db.pt" \
+    "Product Embeddings (20MB)"
+
+echo "=========================================="
+echo "Step 2: Download Dataset Files"
+echo "=========================================="
 echo ""
-echo "Please download the following files manually:"
+
+download_file \
+    "${BASE_URL}/images.csv" \
+    "data_clothing/images.csv" \
+    "Product Metadata (1.2MB)"
+
+download_file \
+    "${BASE_URL}/images_descriptions.csv" \
+    "data_clothing/images_descriptions.csv" \
+    "Image Descriptions"
+
+download_file \
+    "${BASE_URL}/images_compressed.zip" \
+    "data_clothing/images_compressed.zip" \
+    "Product Images Archive (166MB)"
+
+echo "=========================================="
+echo "Step 3: Extract Images"
+echo "=========================================="
 echo ""
-echo "1. Model Weights (521MB)"
-echo "   Save to: artifacts/model_weights.pt"
-echo ""
-echo "2. Product Embeddings (20MB)"
-echo "   Save to: artifacts/embedding_db.pt"
-echo ""
-echo "3. Dataset Metadata (1.2MB)"
-echo "   Save to: data_clothing/images.csv"
-echo ""
-echo "4. Product Images (166MB, 5,762 files)"
-echo "   Extract to: data_clothing/images_compressed/"
-echo ""
-echo "Download links: See README.md or DOCKER_QUICKSTART.md"
-echo ""
+
+if [ -f "data_clothing/images_compressed.zip" ]; then
+    echo -e "${GREEN}Extracting images...${NC}"
+    unzip -q "data_clothing/images_compressed.zip" -d "data_clothing/"
+    echo -e "${GREEN}✓ Images extracted to data_clothing/images_compressed/${NC}"
+    echo ""
+else
+    echo -e "${RED}✗ images_compressed.zip not found${NC}"
+    echo ""
+fi
 
 # Check if files exist
 echo "=========================================="
