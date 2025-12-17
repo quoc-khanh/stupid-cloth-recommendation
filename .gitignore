@@ -1,0 +1,109 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# PyTorch (exclude large model files)
+artifacts/*.pt
+artifacts/*.pth
+*.pt.backup
+*.pth.backup
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+training.log
+logs/
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Data - exclude ALL to keep repo small
+data/
+!data/.gitkeep
+
+# Clothing dataset - exclude ALL large files except metadata
+data_clothing/images_compressed/
+data_clothing/images_original/
+data_clothing/images_descriptions.csv
+data_clothing/*.zip
+data_clothing/archive*
+
+# User uploads (runtime generated)
+uploads/*
+!uploads/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Backup files
+*.backup
+*.bak
+README.old.md
+
+# Docker
+.dockerignore
+
+# Cache
+.cache/
+*.cache
+
+# pytest
+.pytest_cache/
+
+# Coverage reports
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+
+# mypy
+.mypy_cache/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment variables (keep .env.example)
+.env
+!.env.example
+data/description_augment/des.ipynb
+
+# Archives and zip files
+*.zip
+*.tar
+*.tar.gz
+*.rar

@@ -1,0 +1,12 @@
+torch
+torchvision
+transformers
+pillow
+pandas
+numpy
+scikit-learn
+tqdm
+fastapi
+uvicorn
+python-multipart
+psycopg2-binary

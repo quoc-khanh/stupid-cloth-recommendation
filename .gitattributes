@@ -1,0 +1,56 @@
+# Git LFS for large model files
+artifacts/*.pt filter=lfs diff=lfs merge=lfs -text
+artifacts/*.pth filter=lfs diff=lfs merge=lfs -text
+
+# Images (use LFS if needed, or exclude from repo)
+# data_clothing/images_compressed/*.jpg filter=lfs diff=lfs merge=lfs -text
+# data_clothing/images_compressed/*.jpeg filter=lfs diff=lfs merge=lfs -text
+
+# Line ending normalization
+* text=auto
+
+# Python files
+*.py text eol=lf
+*.pyx text eol=lf
+
+# Shell scripts
+*.sh text eol=lf
+*.bash text eol=lf
+
+# Config files
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.ini text eol=lf
+*.conf text eol=lf
+
+# Docker files
+Dockerfile text eol=lf
+docker-compose.yml text eol=lf
+.dockerignore text eol=lf
+
+# Documentation
+*.md text eol=lf
+*.txt text eol=lf
+*.rst text eol=lf
+
+# CSV files
+*.csv text eol=lf
+
+# Binary files
+*.pkl binary
+*.pickle binary
+*.pt binary
+*.pth binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.gif binary
+*.ico binary
+*.mov binary
+*.mp4 binary
+*.mp3 binary
+*.zip binary
+*.gz binary
+*.tar binary
