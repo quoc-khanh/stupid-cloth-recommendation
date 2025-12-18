@@ -31,7 +31,7 @@ The following large files are excluded from the Git repository to keep it lightw
 
 ```bash
 # Download commands (verified working):
-wget https://github.com/quoc-khanh/stupid-cloth-recommendation/releases/download/v1/model_weights.pt -P artifacts/
+wget https://github.com/quoc-khanh/stupid-cloth-recommendation/releases/download/v2/model_weights.pt -P artifacts/
 wget https://github.com/quoc-khanh/stupid-cloth-recommendation/releases/download/v1/embedding_db.pt -P artifacts/
 wget https://github.com/quoc-khanh/stupid-cloth-recommendation/releases/download/v1/images.csv -P data_clothing/
 wget https://github.com/quoc-khanh/stupid-cloth-recommendation/releases/download/v1/images_compressed.zip -P data_clothing/

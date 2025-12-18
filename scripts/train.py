@@ -23,6 +23,8 @@ def parse_args():
     p.add_argument('--out_dir', type=str, default='artifacts')
     p.add_argument('--use_classification', action='store_true', help='Enable multi-task learning with classification')
     p.add_argument('--class_weight', type=float, default=0.5, help='Weight for classification loss')
+    p.add_argument('--early_stopping_patience', type=int, default=5, help='Early stopping patience (epochs)')
+    p.add_argument('--early_stopping_delta', type=float, default=0.001, help='Minimum improvement for early stopping')
     return p.parse_args()
 
 
@@ -92,14 +94,25 @@ def main():
     criterion = build_triplet_loss(margin=args.margin)
     optimizer = build_optimizer(model, lr=args.lr)
 
+    # Early stopping setup
+    best_loss = float('inf')
+    best_accuracy = 0.0
+    patience_counter = 0
+    best_model_state = None
+    
+    print(f"\nTraining with early stopping (patience={args.early_stopping_patience}, delta={args.early_stopping_delta})")
+    print("=" * 80)
+
     for epoch in range(args.epochs):
         metrics = train_one_epoch(
             model, train_dl, optimizer, criterion, device,
             use_classification=args.use_classification,
             class_weight=args.class_weight
         )
-        print(f"Epoch {epoch+1}/{args.epochs}")
+        print(f"\nEpoch {epoch+1}/{args.epochs}")
         print(f"  Total Loss: {metrics['total_loss']:.4f}")
+        
+        # Determine metric for early stopping
         if args.use_classification:
             print(f"  Triplet Loss: {metrics['triplet_loss']:.4f}")
             print(f"  Classification Loss: {metrics['classification_loss']:.4f}")
@@ -109,6 +122,45 @@ def main():
             test_acc = evaluate_classification(model, test_dl, device)
             print(f"  Train Accuracy: {train_acc:.4f}")
             print(f"  Test Accuracy: {test_acc:.4f}")
+            
+            # Use test accuracy for early stopping
+            current_metric = test_acc
+            improved = current_metric > (best_accuracy + args.early_stopping_delta)
+            
+            if improved:
+                best_accuracy = current_metric
+                best_model_state = model.state_dict().copy()
+                patience_counter = 0
+                print(f"  ✓ New best accuracy: {best_accuracy:.4f}")
+            else:
+                patience_counter += 1
+                print(f"  No improvement (patience: {patience_counter}/{args.early_stopping_patience})")
+        else:
+            # Use total loss for early stopping
+            current_metric = metrics['total_loss']
+            improved = current_metric < (best_loss - args.early_stopping_delta)
+            
+            if improved:
+                best_loss = current_metric
+                best_model_state = model.state_dict().copy()
+                patience_counter = 0
+                print(f"  ✓ New best loss: {best_loss:.4f}")
+            else:
+                patience_counter += 1
+                print(f"  No improvement (patience: {patience_counter}/{args.early_stopping_patience})")
+        
+        # Early stopping check
+        if patience_counter >= args.early_stopping_patience:
+            print(f"\n{'='*80}")
+            print(f"Early stopping triggered at epoch {epoch+1}")
+            print(f"Best metric: {best_accuracy if args.use_classification else best_loss:.4f}")
+            print(f"{'='*80}\n")
+            break
+    
+    # Restore best model
+    if best_model_state is not None:
+        model.load_state_dict(best_model_state)
+        print("Restored best model weights")
 
     # Extract embeddings from all data
     emb, ids, labels = get_all_embeddings(model, all_dl, device)
