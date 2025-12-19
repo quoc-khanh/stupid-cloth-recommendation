@@ -322,8 +322,14 @@
                 </div>
                 
                 <div class="form-group">
-                    <label for="topKInput">Number of Recommendations</label>
+                    <label for="topKInput">Number of Results (with descriptions)</label>
                     <input type="number" id="topKInput" value="5" min="1" max="20">
+                </div>
+                
+                <div class="form-group">
+                    <label for="searchPoolInput">Search Pool Size</label>
+                    <input type="number" id="searchPoolInput" value="30" min="10" max="50">
+                    <p style="color: #666; font-size: 0.85em; margin-top: 5px;">How many candidates to search through before filtering by description</p>
                 </div>
                 
                 <button class="btn" id="searchBtn" onclick="searchProducts()">
@@ -412,6 +418,7 @@
             
             const text = document.getElementById('textInput').value;
             const topK = document.getElementById('topKInput').value;
+            const searchPoolSize = document.getElementById('searchPoolInput').value;
             const searchBtn = document.getElementById('searchBtn');
             
             // Show loading state
@@ -425,6 +432,7 @@
                 formData.append('image', selectedFile);
                 formData.append('text', text);
                 formData.append('top_k', topK);
+                formData.append('search_pool_size', searchPoolSize);
                 
                 const response = await fetch(`${API_URL}/recommend`, {
                     method: 'POST',
